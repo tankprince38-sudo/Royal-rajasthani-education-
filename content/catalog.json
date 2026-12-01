@@ -1,3 +1,13 @@
 {
-  "subjects": []
+  "subjects": [
+    {
+      "name": "Agriculture (कृषि विज्ञान )",
+      "chapters": [
+        {
+          "name": "शस्य विज्ञान: भारतीय कृषि का इतिहास, शाखाएँ, महत्व एवं क्षेत्र",
+          "notes": "/uploads/pdfs/pdf-document-1-.pdf"
+        }
+      ]
+    }
+  ]
 }
