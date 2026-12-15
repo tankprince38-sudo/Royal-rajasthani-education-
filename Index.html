@@ -5,31 +5,72 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Royal Rajasthani Education</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f8f5ed;color:#17202a;line-height:1.6}
-header{background:#123b6d;color:white;padding:18px 6%;text-align:center}
-.brand{color:#d4a017;font-size:24px;font-weight:800}
-nav{background:#123b6d;text-align:center;padding:10px}
-nav a{color:white;text-decoration:none;margin:6px;padding:8px;font-weight:bold}
-.hero{padding:70px 6%;text-align:center;background:linear-gradient(135deg,#123b6d,#1d527f);color:white}
-.tag{font-size:21px;color:#ffe08a}
-main{max-width:1100px;margin:auto}
-.section{padding:45px 6%}
-.title{text-align:center;color:#123b6d;font-size:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:white;padding:20px;border-radius:14px;box-shadow:0 4px 15px #0001;border-top:4px solid #d4a017}
-.card button{background:none;border:0;color:#123b6d;font:inherit;font-weight:bold;cursor:pointer;text-align:left;width:100%;padding:0}
+:root{--navy:#062b70;--blue:#0877d9;--gold:#f5c928;--ink:#09265c;--pale:#eaf7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);line-height:1.5;background:linear-gradient(180deg,#dff5ff 0%,#f8fcff 55%,#e9f8ff 100%)}
+header{padding:18px 14px 16px;text-align:center;color:white;background:linear-gradient(145deg,#031d58,#075bb5 65%,#0786d9);border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:auto -40px -90px auto;width:190px;height:190px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 18px #ffffff0c,0 0 0 38px #ffffff0a}
+.brand{font-size:clamp(23px,6vw,34px);font-weight:900;color:#fff;line-height:1.12;text-shadow:0 2px 5px #001b4c}
+.brand span{display:block;color:#ffdf42}
+.tagline{margin:8px 0 0;color:#fff;font-size:14px;font-weight:bold;font-style:italic}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px;background:#062b70}
+nav a{color:white;text-decoration:none;padding:7px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+nav a:hover{background:var(--gold);color:#09265c}
+.hero{position:relative;overflow:hidden;text-align:center;padding:36px 16px 40px;color:white;background:linear-gradient(145deg,#0877d9,#06408d 68%,#03265f);border-bottom:5px solid var(--gold)}
+.hero:before{content:"";position:absolute;left:-55px;top:-85px;width:180px;height:180px;border-radius:50%;border:2px solid #ffffff33;box-shadow:0 0 0 18px #ffffff0a,0 0 0 38px #ffffff08}
+.hero:after{content:"🌾";position:absolute;right:12px;bottom:5px;font-size:54px;opacity:.35}
+.hero h1{position:relative;margin:0;font-size:clamp(27px,7vw,42px);line-height:1.15;text-shadow:0 3px 8px #001b4c}
+.hero .tag{position:relative;color:#ffdf42;font-size:clamp(19px,5vw,26px);font-weight:900}
+.hero p{position:relative;margin:8px 0 0;font-size:14px}
+main{max-width:760px;margin:auto;padding:0 12px}
+.section{padding:26px 8px;margin:16px 0;background:rgba(255,255,255,.78);border:1px solid #b8ddf5;border-radius:20px;box-shadow:0 7px 22px #06408018}
+.title{text-align:center;color:#062b70;font-size:25px;line-height:1.2;margin:0 0 20px}
+.title:after{content:"";display:block;width:62px;height:4px;margin:9px auto 0;border-radius:9px;background:linear-gradient(90deg,#0877d9,#f5c928)}
+.grid{display:grid;grid-template-columns:1fr;gap:13px}
+.card{position:relative;background:linear-gradient(145deg,#fff,#f1f9ff);padding:18px;border-radius:18px;border:2px solid #9fd3f7;border-bottom:5px solid #0877d9;box-shadow:0 5px 12px #062b7020}
+.card h3{margin:0;font-size:19px}
+.card button{width:100%;padding:0;background:none;border:0;color:#062b70;font:inherit;font-weight:800;text-align:left;cursor:pointer}
 .card button:hover{text-decoration:underline}
-.subpanel{background:#fff;padding:16px;margin:12px 0 20px;border-radius:12px;border-left:4px solid #123b6d}
-.chapter{padding:12px;margin:10px 0;background:#f8f5ed;border-radius:9px}
-.resource-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.resource-links a{background:#123b6d;color:white;padding:7px 11px;border-radius:7px;text-decoration:none;font-size:14px}
-.status{color:#555;text-align:center}
-.contact{background:#123b6d;color:white;text-align:center;padding:45px 6%}
-.contact h2{color:#d4a017}
-.contact a{color:white;font-weight:bold}
-footer{background:#17202a;color:white;text-align:center;padding:18px}
-@media(max-width:650px){nav a{display:inline-block;font-size:14px}.hero{padding:45px 5%}}
+.card p{margin:7px 0 0;color:#45617f;font-size:14px}
+.status{color:#45617f;text-align:center}
+#cms-chapter-view{padding:20px 12px;background:linear-gradient(180deg,#e7f7ff,#fff);border:2px solid #8cccf7;border-radius:20px;box-shadow:0 7px 22px #06408018}
+.detail-heading{text-align:center;margin-bottom:18px}
+.back-button{display:inline-block;margin:0 auto 16px;background:linear-gradient(120deg,#0877d9,#062b70);color:white;border:2px solid #f5c928;border-radius:24px;padding:10px 18px;font-weight:800;cursor:pointer}
+.subject-banner{padding:16px 12px;border-radius:18px;background:linear-gradient(120deg,#062b70,#0877d9);color:white;border:3px solid var(--gold);font-size:22px;font-weight:900;text-align:center;overflow-wrap:anywhere}
+.subject-banner .leaf{font-size:24px;margin-right:8px}
+.chapter-list{display:grid;grid-template-columns:1fr;gap:11px}
+.chapter{background:linear-gradient(145deg,#fff,#f3faff);border:2px solid #a7d9fa;border-bottom:4px solid #0877d9;border-radius:15px;padding:15px;box-shadow:0 4px 10px #062b7014}
+.chapter h3{margin:0}
+.chapter-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;color:#062b70;font-size:18px;font-weight:900;text-align:left;cursor:pointer}
+.chapter-toggle .chapter-label{overflow-wrap:anywhere}
+.chapter-toggle .arrow{flex:0 0 auto;background:#075bb5;color:white;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.subpanel{padding:13px 2px 2px;margin-top:12px;border-top:1px solid #c9e4f7}
+.resource-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resource-links a{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px 8px;text-align:center;background:linear-gradient(145deg,#fff,#eaf6ff);color:#062b70;border:1px solid #9ccff1;border-bottom:4px solid #0877d9;border-radius:13px;text-decoration:none;font-weight:800;font-size:13px}
+.resource-links a:hover{background:#fff4c8;border-color:#e8bd22}
+.contact{margin-top:20px;padding:24px 14px;text-align:center;color:white;background:linear-gradient(145deg,#031d58,#075bb5);border-top:4px solid var(--gold)}
+.contact h2{margin:0 0 10px;color:#ffdf42}
+.contact p{margin:8px 0;overflow-wrap:anywhere}
+.contact a{color:#ffdf42;font-weight:bold}
+footer{text-align:center;padding:18px 10px;background:#031943;color:white;border-top:2px solid var(--gold);font-weight:bold}
+@media(min-width:620px){main{padding:0 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-links{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:32px 22px}}
+@media(max-width:360px){.resource-links{grid-template-columns:1fr}.brand{font-size:22px}.chapter-toggle{font-size:16px}}
 </style>
+
+<style>
+#cms-chapter-view{padding:24px;background:rgba(255,255,255,.70);border:1px solid #dce5ef;border-radius:20px;box-shadow:0 8px 28px #173b5c0d}
+.subject-card{min-height:135px}
+.subject-card h3{font-size:20px}
+.subject-card p{color:#536579}
+.detail-heading{text-align:center;margin-bottom:22px}
+.back-button{display:block;margin:0 auto 18px;background:linear-gradient(120deg,#123b6d,#23618b);color:white;border:0;border-radius:9px;padding:10px 16px;font-weight:bold;cursor:pointer}
+.chapter-list{display:grid;grid-template-columns:1fr;gap:12px}
+.chapter h3{margin:0}
+.chapter-toggle{background:none;border:0;color:#102f59;font-size:18px;font-weight:bold;text-align:left;width:100%;padding:4px;cursor:pointer}
+@media(max-width:650px){#cms-chapter-view{padding:16px;border-radius:15px}.chapter-toggle{font-size:16px}}
+</style>
+
 </head>
 <body>
 <header><div class="brand">Royal Rajasthani Education</div></header>
@@ -41,6 +82,7 @@ footer{background:#17202a;color:white;text-align:center;padding:18px}
 <h2 class="title">🌾 Class 11 Agriculture</h2>
 <p class="status">CMS में जोड़े गए Subjects और Chapters यहाँ अपने-आप दिखाई देंगे।</p>
 <div id="cms-subjects" class="grid"><p class="status">Study content लोड हो रहा है...</p></div>
+<div id="cms-chapter-view" hidden></div>
 </section>
 
 <section id="ncert" class="section"><h2 class="title">📖 NCERT</h2><div class="grid">
@@ -90,30 +132,76 @@ function makeResourceLinks(chapter) {
 }
 function renderCatalog(data) {
   const root = document.getElementById("cms-subjects");
+  const detail = document.getElementById("cms-chapter-view");
   const subjects = Array.isArray(data?.subjects) ? data.subjects : [];
+
   if (!subjects.length) {
     root.innerHTML = '<p class="status">अभी CMS में कोई Subject नहीं जोड़ा गया है।</p>';
     return;
   }
-  root.innerHTML = subjects.map((subject, index) => {
-    const chapters = Array.isArray(subject.chapters) ? subject.chapters : [];
-    const subjectId = `subject-panel-${index}`;
-    const chapterHtml = chapters.length ? chapters.map((chapter, ci) => {
-      const links = makeResourceLinks(chapter);
-      return `<div class="chapter"><h4>📘 ${safeText(chapter.name || "Chapter")}</h4>
-        ${links ? `<div class="resource-links">${links}</div>` : '<p>इस Chapter की PDF अभी उपलब्ध नहीं है।</p>'}
-      </div>`;
-    }).join("") : '<p>इस Subject में अभी Chapter नहीं जोड़ा गया है।</p>';
-    return `<div class="card"><h3>🌱 <button type="button" aria-expanded="false" aria-controls="${subjectId}" data-panel="${subjectId}">${safeText(subject.name || "Subject")} ▾</button></h3>
-      <div id="${subjectId}" class="subpanel" hidden>${chapterHtml}</div></div>`;
-  }).join("");
-  root.querySelectorAll("button[data-panel]").forEach(button => {
+
+  // Homepage: only subjects are displayed.
+  root.innerHTML = subjects.map((subject, index) => `
+    <div class="card">
+      <h3><button type="button" data-subject="${index}">🌱 ${safeText(subject.name || "Subject")}　›</button></h3>
+      <p>Chapters देखने के लिए यहाँ क्लिक करें।</p>
+    </div>
+  `).join("");
+
+  root.querySelectorAll("button[data-subject]").forEach(button => {
     button.addEventListener("click", () => {
-      const panel = document.getElementById(button.dataset.panel);
-      const opening = panel.hidden;
-      panel.hidden = !opening;
-      button.setAttribute("aria-expanded", String(opening));
-      button.textContent = button.textContent.replace(/[▾▴]$/, opening ? "▴" : "▾");
+      const subject = subjects[Number(button.dataset.subject)];
+      const chapters = Array.isArray(subject.chapters) ? subject.chapters : [];
+
+      // The displayed chapter title is read from the CMS field chapter.name.
+      const chapterHtml = chapters.length ? chapters.map((chapter, ci) => {
+        const links = makeResourceLinks(chapter);
+        const panelId = `chapter-resources-${ci}`;
+        const chapterName = chapter.name || `Chapter ${ci + 1}`;
+        return `
+          <div class="chapter">
+            <h3>
+              <button type="button" class="chapter-toggle" data-chapter="${ci}"
+                aria-expanded="false" aria-controls="${panelId}">
+                <span class="chapter-label">📖 ${safeText(chapterName)}</span>
+                <span class="arrow">›</span>
+              </button>
+            </h3>
+            <div id="${panelId}" class="subpanel" hidden>
+              ${links ? `<div class="resource-links">${links}</div>` : '<p class="status">इस Chapter की PDF या Study Material अभी उपलब्ध नहीं है।</p>'}
+            </div>
+          </div>`;
+      }).join("") : '<p class="status">इस Subject में अभी कोई Chapter नहीं जोड़ा गया है।</p>';
+
+      root.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = `
+        <div class="detail-heading">
+          <button type="button" id="back-to-subjects" class="back-button">← सभी Subjects</button>
+          <div class="subject-banner"><span class="leaf">🌱</span>${safeText(subject.name || "Subject")}</div>
+          <p class="status">इस Subject के सभी Chapters</p>
+        </div>
+        <div class="chapter-list">${chapterHtml}</div>`;
+
+      document.getElementById("back-to-subjects").addEventListener("click", () => {
+        detail.hidden = true;
+        detail.innerHTML = "";
+        root.hidden = false;
+        root.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+
+      detail.querySelectorAll("button[data-chapter]").forEach(chapterButton => {
+        chapterButton.addEventListener("click", () => {
+          const panel = document.getElementById(`chapter-resources-${chapterButton.dataset.chapter}`);
+          const opening = panel.hidden;
+          panel.hidden = !opening;
+          chapterButton.setAttribute("aria-expanded", String(opening));
+          const arrow = chapterButton.querySelector(".arrow");
+          if (arrow) arrow.textContent = opening ? "⌄" : "›";
+        });
+      });
+
+      detail.scrollIntoView({behavior:"smooth", block:"start"});
     });
   });
 }
@@ -130,3 +218,4 @@ fetch(catalogUrl, {cache:"no-store"})
 </script>
 </body>
 </html>
+
